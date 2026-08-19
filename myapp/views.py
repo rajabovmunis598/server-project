@@ -1,10 +1,11 @@
 from rest_framework.viewsets import ModelViewSet
 from .models import Product, Category
-from .serializers import CategorySerializer, ProductSerializer, RegisterSerializer
+from .serializers import CategorySerializer, ProductSerializer, RegisterSerializer, LoginSerializer
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework import generics, permissions, status
+from django.contrib.auth import authenticate
 
 
 class CategoryView(ModelViewSet):
@@ -39,7 +40,7 @@ class LogoutView(APIView):
             )
         
 class RegisterAPIView(APIView):
-    permission_classes = [AllowAny] 
+    permission_classes = [permissions.AllowAny] 
     authentication_classes = []
 
     def post(self, request):
@@ -55,7 +56,7 @@ class RegisterAPIView(APIView):
 
 
 class LoginAPIView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [permissions.AllowAny]
     authentication_classes = []
 
     def post(self, request):
